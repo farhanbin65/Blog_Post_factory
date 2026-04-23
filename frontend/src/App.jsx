@@ -318,6 +318,10 @@ export default function App() {
 
   const run = () => {
     if (!topic.trim()) return;
+    if (!apiKey.trim()) {
+      setError("Please add an API key before generating.");
+      return;
+    }
     setRunning(true);
     setDone(false);
     setError(null);
